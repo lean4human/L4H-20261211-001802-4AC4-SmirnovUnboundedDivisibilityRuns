@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001802-4AC4-SmirnovUnboundedDivisibilityRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x,y,a,b,c\\in\\mathbb Z$. Define the generalized Fibonacci sequence $(P_n)_{n\\ge1}$ and generalized Tribonacci sequence $(Q_n)_{n\\ge1}$ by\n$$P_1=x,\\quad P_2=y,\\quad P_{n+2}=P_{n+1}+P_n\\quad(n\\ge1),$$\n$$Q_1=a,\\quad Q_2=b,\\quad Q_3=c,\\quad Q_{n+3}=Q_{n+2}+Q_{n+1}+Q_n\\quad(n\\ge1).$$\nThe initial divisibility run length is\n$$L(x,y;a,b,c)=\\sup\\{\\ell\\in\\mathbb Z_{\\ge0}:\\ \\forall n\\in\\mathbb Z,\\ 1\\le n\\le\\ell\\Rightarrow (P_n\\ne0\\ \\land\\ P_n\\mid Q_n)\\}.$$\nThe supremum is taken in the extended nonnegative integers, with length zero allowed and length infinity if all indices satisfy the conditions. A zero denominator ends the run.\n\nFor every integer $B\\ge1$, define the finite set\n$$C_B=\\{(x,y,a,b,c)\\in([-B,B]\\cap\\mathbb Z)^5:\\ (x,y)\\ne(0,0),\\ (a,b,c)\\ne(0,0,0)\\}$$\nand put\n$$E(B)=\\max_{(x,y,a,b,c)\\in C_B}L(x,y;a,b,c).$$\nTheorem 1 of Smirnov’s paper ensures that every admissible run is finite.\n\nSection 7 asks whether $E(B)\\to\\infty$ as $B\\to\\infty$. Prove the affirmative statement\n$$\\forall r\\in\\mathbb Z_{\\ge0},\\ \\exists B_0\\in\\mathbb Z_{\\ge1},\\ \\forall B\\in\\mathbb Z_{\\ge1},\\quad B\\ge B_0\\Rightarrow E(B)\\ge r.$$",
+          "title": "Smirnov’s question on unbounded Fibonacci–Tribonacci divisibility runs",
+          "value": "The question determines whether arbitrarily long finite initial divisibility runs occur between the two distinct recurrence families as the allowed initial values grow. An affirmative solution establishes divergence of the maximal run length under the original integer seed constraints."
+        },
+        "zh": {
+          "statement": "设 $x,y,a,b,c\\in\\mathbb Z$。广义斐波那契数列 $(P_n)_{n\\ge1}$ 与广义三阶斐波那契数列 $(Q_n)_{n\\ge1}$ 由下列初值及递推式确定。\n$$P_1=x,\\quad P_2=y,\\quad P_{n+2}=P_{n+1}+P_n\\quad(n\\ge1),$$\n$$Q_1=a,\\quad Q_2=b,\\quad Q_3=c,\\quad Q_{n+3}=Q_{n+2}+Q_{n+1}+Q_n\\quad(n\\ge1).$$\n定义从第一项开始的整除游程长度为\n$$L(x,y;a,b,c)=\\sup\\{\\ell\\in\\mathbb Z_{\\ge0}:\\ \\forall n\\in\\mathbb Z,\\ 1\\le n\\le\\ell\\Rightarrow (P_n\\ne0\\ \\land\\ P_n\\mid Q_n)\\}.$$\n上确界在扩展非负整数中取值，允许长度为零。若所有下标均满足条件，则长度为无穷大。分母项为零时游程立即终止。\n\n对每个整数 $B\\ge1$，定义有限集合\n$$C_B=\\{(x,y,a,b,c)\\in([-B,B]\\cap\\mathbb Z)^5:\\ (x,y)\\ne(0,0),\\ (a,b,c)\\ne(0,0,0)\\}$$\n并令\n$$E(B)=\\max_{(x,y,a,b,c)\\in C_B}L(x,y;a,b,c).$$\nSmirnov 论文的定理 1 保证每个允许的游程都是有限的。\n\n论文第 7 节询问当 $B\\to\\infty$ 时是否有 $E(B)\\to\\infty$。证明其肯定结论\n$$\\forall r\\in\\mathbb Z_{\\ge0},\\ \\exists B_0\\in\\mathbb Z_{\\ge1},\\ \\forall B\\in\\mathbb Z_{\\ge1},\\quad B\\ge B_0\\Rightarrow E(B)\\ge r.$$",
+          "title": "Smirnov 关于斐波那契与三阶斐波那契整除游程无界性的提问",
+          "value": "此问考察当允许的整数初值范围增大时，两种不同递推数列之间是否存在任意长的有限初始整除游程。肯定结论确立原初值约束下最大游程长度趋于无穷。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nicholas Smirnov"
+        ],
+        "locator": "Section 7, Conclusion, printed page 11. Equations (1) and (2) on printed page 2 define the run length and maximal run length.",
+        "path": "README.md",
+        "prior_credit": "Nicholas Smirnov posed the question in the 2026 paper. The fixed Trureturing proof gives an affirmative solution by constructing seeds using a product of initial Fibonacci numbers. Its finite-witness argument invokes Wolfdieter Lang’s divisibility result at dyadic indices.",
+        "revision": "fa2ea542f0c217f73a692ca0ef8ec1102b171c60",
+        "sha256": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff"
+      },
+      "state": "preparing",
+      "target_digest": "9cbbd5eac81e09daa90e713e8bb23217e9cbfbc7f8a7fe7f29b6b31385c2ee17"
+    }
+  }
 }
