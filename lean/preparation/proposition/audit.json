@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean indices zero and one represent the two initial positions. The recurrence produces the third term from those initial values.",
+      "clause": "fibonacci-recurrence",
+      "conclusion": "The denominator produced by the Lean solution of the recurrence equals the paper denominator at the next paper index.",
+      "definitions": "The coefficient function is constant one and the order is two, so the new denominator is the sum of the preceding two terms.",
+      "dependencies": "The recurrence is implemented by Mathlib LinearRecurrence and its seeded solution. The paper specifies the same order and coefficients.",
+      "hypotheses": "The first two entries of the seed vector supply the integer values x and y. Either entry may be zero or negative.",
+      "nonvacuity": "The seed pair containing two ones satisfies the seed restriction. The recurrence is also defined on every other integer pair.",
+      "quantifiers": "For each integer seed pair the recurrence defines the entire sequence, starting at paper index one and continuing at every larger index.",
+      "scope_and_credit": "Nicholas Smirnov specifies the denominator sequence on printed page 2. The Trureturing proof uses the same recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean indices zero, one, and two represent the initial positions. The recurrence first supplies the numerator at Lean index three.",
+      "clause": "tribonacci-recurrence",
+      "conclusion": "The numerator from the seeded recurrence is the paper numerator at the corresponding one-based index.",
+      "definitions": "The order-three linear recurrence has three coefficients equal to one, matching the sum of the three preceding numerator terms.",
+      "dependencies": "Mathlib supplies the same seeded recurrence constructor as for the denominator with order three and the three specified initial values.",
+      "hypotheses": "The last three entries of the quintuple supply the integer values a, b, and c. The seed box excludes their simultaneous vanishing.",
+      "nonvacuity": "The triple containing three ones is admissible, and the seed condition permits zeros in some entries of other triples.",
+      "quantifiers": "For each integer seed triple the recurrence defines all terms, starting at paper index one and continuing at every larger index.",
+      "scope_and_credit": "The numerator recurrence is stated by Nicholas Smirnov on printed page 2. It is shared by the separate Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-length prefix is always permitted. A zero denominator ends the run even at a position where the numerator is also zero.",
+      "clause": "initial-run-length",
+      "conclusion": "The extended-natural supremum gives the length of the initial run before its first failed test, with infinity for uninterrupted success.",
+      "definitions": "RunUpTo checks nonzero denominator and integer divisibility. The run length is the supremum of the successful lengths in extended natural numbers.",
+      "dependencies": "The prefix predicate depends on both seeded recurrences. The supremum takes their initial divisibility tests over natural prefix lengths.",
+      "hypotheses": "At every checked index the denominator must be nonzero and must divide the numerator over the integers. A zero numerator is permitted.",
+      "nonvacuity": "Every seed has a successful empty prefix. The all-one quintuple also passes its first test because one divides one.",
+      "quantifiers": "For each natural prefix length, all zero-based indices strictly below it are checked. These are precisely the paper indices from one through the length.",
+      "scope_and_credit": "Equation (1) gives Smirnov’s run-length definition. Theorem 1 supplies finiteness on admissible seeds as mathematical context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes both endpoints. At radius zero the all-zero quintuple is discarded, and the positive threshold excludes that radius from the conclusion.",
+      "clause": "admissible-seed-box",
+      "conclusion": "For each positive integer radius exactly the admissible paper quintuples occur in the Lean finset.",
+      "definitions": "The product uses the closed integer interval in all five coordinates. The filter requires a nonzero entry in each of the initial tuples.",
+      "dependencies": "Finset.Icc supplies the closed integer interval and Fintype.piFinset combines its copies. The filter implements both admissibility conditions.",
+      "hypotheses": "The denominator pair and numerator triple must each be nonzero as a tuple. Signs, common factors, and individual zero coordinates are allowed.",
+      "nonvacuity": "The all-one quintuple belongs to every box of positive integer radius. The box is finite because each of its five coordinates has a finite range.",
+      "quantifiers": "At each radius the finite product covers every choice of five integer coordinates inside the closed interval for that radius.",
+      "scope_and_credit": "The closed seed box is defined before equation (2) on printed page 2. An integer seed lies in a real-radius box exactly when it lies in the box at its floor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At radius zero the finset supremum is zero. The eventual lower bound is asked only at radii beyond a positive cutoff.",
+      "clause": "maximal-run-length",
+      "conclusion": "The resulting maximal value is the quantity whose divergence Smirnov asks about. The Lean definition has the same value at every positive integer radius.",
+      "definitions": "The finset supremum of extended-natural run lengths equals their maximum whenever the seed box is nonempty.",
+      "dependencies": "This definition uses the seed finset and the prefix-length supremum. Theorem 1 justifies the manuscript’s statement that admissible lengths are finite.",
+      "hypotheses": "Positive radii give nonempty finite boxes. Theorem 1 and the nonzero numerator seed triple ensure finite run lengths in each such box.",
+      "nonvacuity": "The all-one seed witnesses nonemptiness for all positive radii, so the maximum is attained by an admissible seed.",
+      "quantifiers": "For every positive radius, the extremum ranges over all and only the admissible members of its seed box.",
+      "scope_and_credit": "Equation (2) defines the maximum. Theorem 1 on printed pages 5 and 6 proves finiteness of admissible runs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is allowed. The cutoff is still positive for that length. For real radii, taking the floor preserves the seed box and yields the same limit.",
+      "clause": "divergence",
+      "conclusion": "The maximal initial divisibility run eventually reaches every prescribed natural length, which is the affirmative answer to the question in Section 7.",
+      "definitions": "The cutoff formalizes eventual divergence of the maximal run length. The natural target length is embedded in the extended natural numbers for comparison.",
+      "dependencies": "The statement depends on the run-length and seed-maximum definitions. The fixed proof uses a Fibonacci prefix product and applies Lang’s result to the finiteness of its witness.",
+      "hypotheses": "The radius in the inequality is positive because it exceeds or equals a positive cutoff. The seed restrictions and recurrence conditions are already included in the box maximum.",
+      "nonvacuity": "Positive-radius boxes all contain admissible seeds. The fixed proof exhibits a single admissible seed for every radius past its chosen cutoff.",
+      "quantifiers": "Every natural target length has a positive natural cutoff. Every natural radius at least that cutoff satisfies the lower bound.",
+      "scope_and_credit": "Nicholas Smirnov asked this exact limit question on printed page 11. The affirmative formal solution is due to Trureturing and covers the whole question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a0e592d18db799f25b183c660591c3f59c284cda273a0aae8893ca3397407fb",
+  "repository": "lean4human/L4H-20261211-001802-4AC4-SmirnovUnboundedDivisibilityRuns",
+  "reviewer_operation": "site-review-X8kcduQU6M072Iv0HdG_YtuhP4UQKek_GMchwTin2vc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete affirmative proposition follows the final question in Section 7 on printed page 11 and includes the two recurrences and both definitions from printed page 2. The six clauses cover integer seeds, the distinct initial values and recurrences, the nonzero and divisibility tests at every prefix index, the two tuple restrictions within the closed box, the box maximum, and the eventual lower bound for every natural length. Theorem 1 accounts for the manuscript’s finiteness context. As the integer box at a real radius is the box at its floor, the same conclusion covers the paper’s real-radius reading.",
+  "source_digest": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff",
+  "target_id": "proposition"
+}

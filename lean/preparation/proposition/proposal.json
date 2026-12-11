@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $x,y,a,b,c\\in\\mathbb Z$. Define the generalized Fibonacci sequence $(P_n)_{n\\ge1}$ and generalized Tribonacci sequence $(Q_n)_{n\\ge1}$ by\n$$P_1=x,\\quad P_2=y,\\quad P_{n+2}=P_{n+1}+P_n\\quad(n\\ge1),$$",
+      "id": "fibonacci-recurrence",
+      "lean_fragment": "private def onesRecurrence (R : Type) (order : ℕ) [CommSemiring R] :\n    LinearRecurrence R :=\n  ⟨order, fun _ => 1⟩\n\n-- Lean index i is paper index n = i + 1.\nprivate def denominator (s : Fin 5 → ℤ) : ℕ → ℤ :=\n  (onesRecurrence ℤ 2).mkSol ![s 0, s 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x,y,a,b,c\\in\\mathbb Z$. Define the generalized Fibonacci sequence $(P_n)_{n\\ge1}$ and generalized Tribonacci sequence $(Q_n)_{n\\ge1}$ by\n$$P_1=x,\\quad P_2=y,\\quad P_{n+2}=P_{n+1}+P_n\\quad(n\\ge1),$$\n$$Q_1=a,\\quad Q_2=b,\\quad Q_3=c,\\quad Q_{n+3}=Q_{n+2}+Q_{n+1}+Q_n\\quad(n\\ge1).$$",
+      "id": "tribonacci-recurrence",
+      "lean_fragment": "private def numerator (s : Fin 5 → ℤ) : ℕ → ℤ :=\n  (onesRecurrence ℤ 3).mkSol ![s 2, s 3, s 4]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial divisibility run length is\n$$L(x,y;a,b,c)=\\sup\\{\\ell\\in\\mathbb Z_{\\ge0}:\\ \\forall n\\in\\mathbb Z,\\ 1\\le n\\le\\ell\\Rightarrow (P_n\\ne0\\ \\land\\ P_n\\mid Q_n)\\}.$$\nThe supremum is taken in the extended nonnegative integers, with length zero allowed and length infinity if all indices satisfy the conditions. A zero denominator ends the run.",
+      "id": "initial-run-length",
+      "lean_fragment": "private def RunUpTo (s : Fin 5 → ℤ) (r : ℕ) : Prop :=\n  ∀ i < r, denominator s i ≠ 0 ∧ denominator s i ∣ numerator s i\n\nprivate noncomputable def runLength (s : Fin 5 → ℤ) : ℕ∞ :=\n  ⨆ r : {r : ℕ // RunUpTo s r}, (r.val : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $B\\ge1$, define the finite set\n$$C_B=\\{(x,y,a,b,c)\\in([-B,B]\\cap\\mathbb Z)^5:\\ (x,y)\\ne(0,0),\\ (a,b,c)\\ne(0,0,0)\\}$$",
+      "id": "admissible-seed-box",
+      "lean_fragment": "private def seedBox (B : ℕ) : Finset (Fin 5 → ℤ) :=\n  (Fintype.piFinset (fun _ : Fin 5 => Finset.Icc (-(B : ℤ)) B)).filter fun s =>\n    (s 0 ≠ 0 ∨ s 1 ≠ 0) ∧ (s 2 ≠ 0 ∨ s 3 ≠ 0 ∨ s 4 ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E(B)=\\max_{(x,y,a,b,c)\\in C_B}L(x,y;a,b,c).$$\nTheorem 1 of Smirnov’s paper ensures that every admissible run is finite.",
+      "id": "maximal-run-length",
+      "lean_fragment": "private noncomputable def E (B : ℕ) : ℕ∞ :=\n  (seedBox B).sup runLength",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 7 asks whether $E(B)\\to\\infty$ as $B\\to\\infty$. Prove the affirmative statement\n$$\\forall r\\in\\mathbb Z_{\\ge0},\\ \\exists B_0\\in\\mathbb Z_{\\ge1},\\ \\forall B\\in\\mathbb Z_{\\ge1},\\quad B\\ge B_0\\Rightarrow E(B)\\ge r.$$",
+      "id": "divergence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, ∃ B₀ : ℕ, 1 ≤ B₀ ∧\n    ∀ B : ℕ, B₀ ≤ B → (r : ℕ∞) ≤ E B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa2ea542f0c217f73a692ca0ef8ec1102b171c60",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives a positive integer cutoff for every prescribed run length. In every integer box from that cutoff onward, the maximum run length reaches at least the prescribed length.",
+      "credit": "Nicholas Smirnov posed the question in Section 7 of his 2026 paper. Trureturing proved the affirmative answer by choosing initial values using a product of initial Fibonacci numbers. Its finite-witness argument uses Wolfdieter Lang’s theorem on divisibility of Fibonacci numbers at dyadic indices.",
+      "motivation": "Smirnov proved that each admissible pair of sequences has a finite initial divisibility run and that the box maximum is bounded above by a constant times the logarithm of the radius. He asks whether, for every prescribed length, all sufficiently large seed boxes contain a run at least that long.",
+      "statement": "Let $x,y,a,b,c\\in\\mathbb Z$. Define the generalized Fibonacci sequence $(P_n)_{n\\ge1}$ and generalized Tribonacci sequence $(Q_n)_{n\\ge1}$ by\n$$P_1=x,\\quad P_2=y,\\quad P_{n+2}=P_{n+1}+P_n\\quad(n\\ge1),$$\n$$Q_1=a,\\quad Q_2=b,\\quad Q_3=c,\\quad Q_{n+3}=Q_{n+2}+Q_{n+1}+Q_n\\quad(n\\ge1).$$\nThe initial divisibility run length is\n$$L(x,y;a,b,c)=\\sup\\{\\ell\\in\\mathbb Z_{\\ge0}:\\ \\forall n\\in\\mathbb Z,\\ 1\\le n\\le\\ell\\Rightarrow (P_n\\ne0\\ \\land\\ P_n\\mid Q_n)\\}.$$\nThe supremum is taken in the extended nonnegative integers, with length zero allowed and length infinity if all indices satisfy the conditions. A zero denominator ends the run.\n\nFor every integer $B\\ge1$, define the finite set\n$$C_B=\\{(x,y,a,b,c)\\in([-B,B]\\cap\\mathbb Z)^5:\\ (x,y)\\ne(0,0),\\ (a,b,c)\\ne(0,0,0)\\}$$\nand put\n$$E(B)=\\max_{(x,y,a,b,c)\\in C_B}L(x,y;a,b,c).$$\nTheorem 1 of Smirnov’s paper ensures that every admissible run is finite.\n\nSection 7 asks whether $E(B)\\to\\infty$ as $B\\to\\infty$. Prove the affirmative statement\n$$\\forall r\\in\\mathbb Z_{\\ge0},\\ \\exists B_0\\in\\mathbb Z_{\\ge1},\\ \\forall B\\in\\mathbb Z_{\\ge1},\\quad B\\ge B_0\\Rightarrow E(B)\\ge r.$$",
+      "title": "Smirnov’s question on unbounded Fibonacci–Tribonacci divisibility runs"
+    },
+    "zh": {
+      "contribution": "形式化陈述为每个给定的游程长度指定一个正整数门槛。初值盒的整数半径达到门槛后，盒中最大游程长度至少达到给定长度。",
+      "credit": "尼古拉斯·斯米尔诺夫在二零二六年论文第七节提出此问。Trureturing 使用斐波那契数列若干初项的乘积选取初值，给出了肯定解答。所构造游程的有限性论证使用沃尔夫迪特·朗关于二进制指标处斐波那契数整除性的定理。",
+      "motivation": "斯米尔诺夫证明每组合法初值的初始整除游程都有限，并给出最大游程长度关于初值盒半径的对数上界。他进一步询问，对任意给定长度，所有半径充分大的初值盒是否都包含至少这么长的游程。",
+      "statement": "设 $x,y,a,b,c\\in\\mathbb Z$。广义斐波那契数列 $(P_n)_{n\\ge1}$ 与广义三阶斐波那契数列 $(Q_n)_{n\\ge1}$ 由下列初值及递推式确定。\n$$P_1=x,\\quad P_2=y,\\quad P_{n+2}=P_{n+1}+P_n\\quad(n\\ge1),$$\n$$Q_1=a,\\quad Q_2=b,\\quad Q_3=c,\\quad Q_{n+3}=Q_{n+2}+Q_{n+1}+Q_n\\quad(n\\ge1).$$\n定义从第一项开始的整除游程长度为\n$$L(x,y;a,b,c)=\\sup\\{\\ell\\in\\mathbb Z_{\\ge0}:\\ \\forall n\\in\\mathbb Z,\\ 1\\le n\\le\\ell\\Rightarrow (P_n\\ne0\\ \\land\\ P_n\\mid Q_n)\\}.$$\n上确界在扩展非负整数中取值，允许长度为零。若所有下标均满足条件，则长度为无穷大。分母项为零时游程立即终止。\n\n对每个整数 $B\\ge1$，定义有限集合\n$$C_B=\\{(x,y,a,b,c)\\in([-B,B]\\cap\\mathbb Z)^5:\\ (x,y)\\ne(0,0),\\ (a,b,c)\\ne(0,0,0)\\}$$\n并令\n$$E(B)=\\max_{(x,y,a,b,c)\\in C_B}L(x,y;a,b,c).$$\nSmirnov 论文的定理 1 保证每个允许的游程都是有限的。\n\n论文第 7 节询问当 $B\\to\\infty$ 时是否有 $E(B)\\to\\infty$。证明其肯定结论\n$$\\forall r\\in\\mathbb Z_{\\ge0},\\ \\exists B_0\\in\\mathbb Z_{\\ge1},\\ \\forall B\\in\\mathbb Z_{\\ge1},\\quad B\\ge B_0\\Rightarrow E(B)\\ge r.$$",
+      "title": "Smirnov 关于斐波那契与三阶斐波那契整除游程无界性的提问"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001802-4AC4-SmirnovUnboundedDivisibilityRuns",
+  "review_scope": {
+    "boundary_cases": "The empty prefix has length zero. The first zero denominator terminates the run. The zero-radius box is empty and lies outside the eventual range. Real radii of at least one produce the box at their floors.",
+    "correspondence": {
+      "conclusion": "For every nonnegative integer length there is a positive integer cutoff such that all integer radii at least that cutoff have maximal length at least the given length.",
+      "correspondence": "Paper index one is Lean index zero. The recurrence coefficients, admissible seeds and direction of divisibility agree. A finite nonempty seed-box supremum is its maximum, and the positive cutoff preserves the paper radius range.",
+      "definitions": "The target uses an integer order-two denominator recurrence and order-three numerator recurrence, takes an extended-natural supremum of valid prefix lengths, and maximizes over the admissible finite seed box.",
+      "hypotheses": "The five seeds are integers in the closed box. Both initial tuples are nonzero as tuples. A successful prefix has a nonzero denominator at every position and the denominator divides the numerator there.",
+      "reviewer": "site-review-X8kcduQU6M072Iv0HdG_YtuhP4UQKek_GMchwTin2vc",
+      "scope": "The affirmative answer concerns the complete divergence question in Section 7. The sharp asymptotics of the fourth tail count and the growth rate of the maximum are separate quantitative directions.",
+      "source_statement": "Smirnov asks in Section 7, printed page 11, whether the maximum initial divisibility run over admissible seeds tends to infinity as the seed-box radius grows."
+    },
+    "dependencies": "Smirnov’s equation (1) defines runs and equation (2) defines the box maximum. Theorem 1 establishes finiteness for admissible seeds. The later fixed Trureturing declaration proves the divergence question.",
+    "domains": "The seed entries and sequence values are integers. The two initial tuples have two and three entries. Prefix lengths, integer radii and cutoffs use natural numbers, and run lengths use extended natural numbers.",
+    "nonvacuity": "Each positive-radius box contains the all-one quintuple. Its numerator triple and denominator pair are nonzero, so the maximum ranges over a nonempty finite set.",
+    "preparer": "site-publication-fa2ea542f0c217f73a692ca0ef8ec1102b171c60",
+    "reviewer": "site-review-X8kcduQU6M072Iv0HdG_YtuhP4UQKek_GMchwTin2vc",
+    "source_sha256": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff",
+    "target_digest": "9cbbd5eac81e09daa90e713e8bb23217e9cbfbc7f8a7fe7f29b6b31385c2ee17"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nicholas Smirnov"
+    ],
+    "locator": "Section 7, Conclusion, printed page 11. Equations (1) and (2) on printed page 2 define the run length and maximal run length.",
+    "path": "README.md",
+    "prior_credit": "Nicholas Smirnov posed the question in the 2026 paper. The fixed Trureturing proof gives an affirmative solution by constructing seeds using a product of initial Fibonacci numbers. Its finite-witness argument invokes Wolfdieter Lang’s divisibility result at dyadic indices.",
+    "revision": "fa2ea542f0c217f73a692ca0ef8ec1102b171c60",
+    "sha256": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff"
+  },
+  "source_digest": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff",
+  "sources": {
+    "README.md": {
+      "sha256": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The definitions and Fibonacci prefix-product proof come from\n   D5.S1.Recurrence.SmirnovDivisibilityRuns.result\n   at Trureturing revision 5f1bb01d92f79c036c93b564d2a7931573620ef4. -/\n\nopen scoped BigOperators\n\nprivate def onesRecurrence (R : Type) (order : ℕ) [CommSemiring R] :\n    LinearRecurrence R :=\n  ⟨order, fun _ => 1⟩\n\n-- Lean index i is paper index n = i + 1.\nprivate def denominator (s : Fin 5 → ℤ) : ℕ → ℤ :=\n  (onesRecurrence ℤ 2).mkSol ![s 0, s 1]\n\nprivate def numerator (s : Fin 5 → ℤ) : ℕ → ℤ :=\n  (onesRecurrence ℤ 3).mkSol ![s 2, s 3, s 4]\n\nprivate def RunUpTo (s : Fin 5 → ℤ) (r : ℕ) : Prop :=\n  ∀ i < r, denominator s i ≠ 0 ∧ denominator s i ∣ numerator s i\n\nprivate noncomputable def runLength (s : Fin 5 → ℤ) : ℕ∞ :=\n  ⨆ r : {r : ℕ // RunUpTo s r}, (r.val : ℕ∞)\n\nprivate def seedBox (B : ℕ) : Finset (Fin 5 → ℤ) :=\n  (Fintype.piFinset (fun _ : Fin 5 => Finset.Icc (-(B : ℤ)) B)).filter fun s =>\n    (s 0 ≠ 0 ∨ s 1 ≠ 0) ∧ (s 2 ≠ 0 ∨ s 3 ≠ 0 ∨ s 4 ≠ 0)\n\nprivate noncomputable def E (B : ℕ) : ℕ∞ :=\n  (seedBox B).sup runLength\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, ∃ B₀ : ℕ, 1 ≤ B₀ ∧\n    ∀ B : ℕ, B₀ ≤ B → (r : ℕ∞) ≤ E B\n",
+    "state": "preparing",
+    "target_digest": "9cbbd5eac81e09daa90e713e8bb23217e9cbfbc7f8a7fe7f29b6b31385c2ee17"
+  },
+  "target_id": "proposition"
+}
