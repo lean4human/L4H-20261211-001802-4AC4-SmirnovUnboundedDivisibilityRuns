@@ -24,6 +24,30 @@
           "value": "此问考察当允许的整数初值范围增大时，两种不同递推数列之间是否存在任意长的有限初始整除游程。肯定结论确立原初值约束下最大游程长度趋于无穷。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty prefix has length zero. The first zero denominator terminates the run. The zero-radius box is empty and lies outside the eventual range. Real radii of at least one produce the box at their floors.",
+        "correspondence": {
+          "conclusion": "For every nonnegative integer length there is a positive integer cutoff such that all integer radii at least that cutoff have maximal length at least the given length.",
+          "correspondence": "Paper index one is Lean index zero. The recurrence coefficients, admissible seeds and direction of divisibility agree. A finite nonempty seed-box supremum is its maximum, and the positive cutoff preserves the paper radius range.",
+          "definitions": "The target uses an integer order-two denominator recurrence and order-three numerator recurrence, takes an extended-natural supremum of valid prefix lengths, and maximizes over the admissible finite seed box.",
+          "hypotheses": "The five seeds are integers in the closed box. Both initial tuples are nonzero as tuples. A successful prefix has a nonzero denominator at every position and the denominator divides the numerator there.",
+          "reviewer": "site-review-X8kcduQU6M072Iv0HdG_YtuhP4UQKek_GMchwTin2vc",
+          "scope": "The affirmative answer concerns the complete divergence question in Section 7. The sharp asymptotics of the fourth tail count and the growth rate of the maximum are separate quantitative directions.",
+          "source_statement": "Smirnov asks in Section 7, printed page 11, whether the maximum initial divisibility run over admissible seeds tends to infinity as the seed-box radius grows."
+        },
+        "dependencies": "Smirnov’s equation (1) defines runs and equation (2) defines the box maximum. Theorem 1 establishes finiteness for admissible seeds. The later fixed Trureturing declaration proves the divergence question.",
+        "domains": "The seed entries and sequence values are integers. The two initial tuples have two and three entries. Prefix lengths, integer radii and cutoffs use natural numbers, and run lengths use extended natural numbers.",
+        "evidence": {
+          "audit_sha256": "50155a691adf6e76e6c98559d89f20d88322d9e5e0c1b5700db517a36588af58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a0e592d18db799f25b183c660591c3f59c284cda273a0aae8893ca3397407fb"
+        },
+        "nonvacuity": "Each positive-radius box contains the all-one quintuple. Its numerator triple and denominator pair are nonzero, so the maximum ranges over a nonempty finite set.",
+        "preparer": "site-publication-fa2ea542f0c217f73a692ca0ef8ec1102b171c60",
+        "reviewer": "site-review-X8kcduQU6M072Iv0HdG_YtuhP4UQKek_GMchwTin2vc",
+        "source_sha256": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff",
+        "target_digest": "9cbbd5eac81e09daa90e713e8bb23217e9cbfbc7f8a7fe7f29b6b31385c2ee17"
+      },
       "source": {
         "authors": [
           "Nicholas Smirnov"
@@ -34,7 +58,7 @@
         "revision": "fa2ea542f0c217f73a692ca0ef8ec1102b171c60",
         "sha256": "64671d179a12654a64b42d2fc88f954d9ce411a6f80ae96f037052e753486bff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9cbbd5eac81e09daa90e713e8bb23217e9cbfbc7f8a7fe7f29b6b31385c2ee17"
     }
   }
